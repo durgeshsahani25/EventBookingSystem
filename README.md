@@ -220,7 +220,17 @@ More than one event can be handled independently because lock scope is one event
 
 ## Deploy and record
 
-See `DEPLOYMENT.md` for a SQL Server compatible deployment (Azure App Service + Azure SQL Database recommended, Render Docker with Azure SQL alternative). The .NET version has been built and tested locally but **not deployed to a public host**; account access was not supplied and deployment instructions were requested. The existing Cloudflare Worker URL from the earlier project is not this .NET application. Do not submit it as the .NET deployment.
+### Somee free IIS demo deployment (20 December 2026)
+
+- Provisioned URL: http://durgesheventbooking.somee.com
+- GitHub Actions workflow `.github/workflows/publish-iis.yml` publishes a framework-dependent Windows x86 build for the free 32-bit IIS application pool. The deployment package contains no secrets.
+- Deployed the release archive to Somee Windows Server/IIS via its file manager. Startup diagnostics confirmed an OK response and the installed .NET 10 runtime. The SQL Server 2022 Express database console confirmed five tables: Users, Events, Bookings, EmailJobs and __EFMigrationsHistory.
+- Supply connection string, JWT key and invitation codes privately through IIS environment variables; never commit the deployed secret-bearing web.config. Use Database__ApplyMigrations=true for initial migrations. Production requires valid JWT/registration secrets.
+- The free host's database TLS certificate hostname did not match its advertised DNS alias. As an explicit temporary, synthetic-data-only demo exception, the hosted SQL connection uses Encrypt=True;TrustServerCertificate=True. Encryption is enabled but the server identity is not authenticated; this is **not suitable for production or real customer data**. For production, use a certificate matching the actual database hostname, verified TLS, managed secrets and an authenticated private database connection. The source code and production deployment guidance retain normal certificate verification.
+- HTTPS certificate issuance was pending on Somee at the time of verification. Do not send passwords, invitation codes, JWTs or customer data through HTTP. Public health/OpenAPI checks and full remote API integration remain unverified; the hosting provider startup diagnostics returned OK. The free host is a demo environment, not a performance-capacity guarantee. Do not run large stress bursts against its shared infrastructure without permission.
+- Brevo delivery still requires a verified sender and API key. Local benchmark results are measured locally, not on Somee.
+
+See `DEPLOYMENT.md` for SQL Server compatible alternatives (Azure App Service + Azure SQL Database, or Render Docker with Azure SQL). The earlier Cloudflare Worker URL is not this ASP.NET Core application. Do not submit that as the .NET deployment.
 
 See `DEMO_VIDEO.md` for a 3–4-minute English recording script and instructions to run the actual hosted benchmark. Authentic facecam and inbox verification must be recorded by the candidate. Do not claim unsupported performance, live delivery or deployment. AI tooling is permitted by the assignment; be ready to demonstrate and explain the code and decisions.
 
