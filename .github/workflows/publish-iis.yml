@@ -1,0 +1,30 @@
+name: Build IIS deployment
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/publish-iis.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Publish framework-dependent Windows API
+        run: |
+          dotnet publish EventBooking.Api/EventBooking.Api.csproj -c Release -r win-x86 --self-contained false -p:UseAppHost=false -o publish
+          cd publish
+          zip -q -r ../EventBooking-IIS.zip .
+      - name: Publish credential-free demo package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="iis-demo-${GITHUB_SHA::7}"
+          gh release create "$TAG" EventBooking-IIS.zip --target "$GITHUB_SHA" --title "IIS demo deployment package" --notes "Framework-dependent ASP.NET Core 10 build for Windows IIS. Configure database and authentication secrets on the server; none are included in this package."
