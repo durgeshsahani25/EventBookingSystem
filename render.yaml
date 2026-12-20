@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: event-booking-dotnet
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__DefaultConnection
+        sync: false
+      - key: Jwt__Key
+        generateValue: true
+      - key: Registration__Code
+        sync: false
+      - key: Registration__OrganizerCode
+        sync: false
+      - key: Email__ApiKey
+        sync: false
+      - key: Email__FromEmail
+        sync: false

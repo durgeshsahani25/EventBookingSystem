@@ -1,0 +1,35 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${SQL_PASSWORD:?Set SQL_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:1433:1433"
+    volumes:
+      - sql-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' -b || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+  api:
+    build: .
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:5080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=EventBooking;User ID=sa;Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=True;Max Pool Size=250"
+      Jwt__Key: ${JWT_KEY:?Set JWT_KEY in .env}
+      Registration__Code: ${REGISTRATION_CODE:?Set REGISTRATION_CODE in .env}
+      Registration__OrganizerCode: ${ORGANIZER_CODE:?Set ORGANIZER_CODE in .env}
+      Email__ApiKey: ${BREVO_API_KEY:-}
+      Email__FromEmail: ${EMAIL_FROM:-}
+    restart: unless-stopped
+volumes:
+  sql-data:

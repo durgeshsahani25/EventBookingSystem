@@ -1,0 +1,179 @@
+{
+  "at": "2026-12-20T06:08:13.616675+00:00",
+  "target": "http://127.0.0.1:5080",
+  "python": "3.12.16",
+  "framework": "ASP.NET Core / EF Core / Microsoft SQL Server",
+  "health": {
+    "status": "ok",
+    "database": "SQL Server",
+    "emailConfigured": false
+  },
+  "levels": [
+    100,
+    200,
+    300,
+    400
+  ],
+  "repeats": 1,
+  "timeoutSeconds": 30,
+  "rows": [
+    {
+      "mode": "baseline",
+      "concurrency": 100,
+      "round": 1,
+      "successes": 8,
+      "dropped": 92,
+      "errors": {
+        "BOOKING_CONTENTION": 92
+      },
+      "p95Ms": 453.0,
+      "seconds": 0.49,
+      "successfulRps": 16.3,
+      "sold": 8,
+      "capacity": 110,
+      "eventId": "7703bacb-b7bf-484d-b5fd-cb63800f9c05",
+      "eventUpdateHttpStatus": 200,
+      "eventUpdateMs": 26.1,
+      "eventUpdateNotificationJobs": 8
+    },
+    {
+      "mode": "optimized",
+      "concurrency": 100,
+      "round": 1,
+      "successes": 100,
+      "dropped": 0,
+      "errors": {},
+      "p95Ms": 612.5,
+      "seconds": 0.687,
+      "successfulRps": 145.6,
+      "sold": 100,
+      "capacity": 110,
+      "eventId": "a84e2618-31e4-4e84-9cc0-d113f38c8d54",
+      "eventUpdateHttpStatus": 200,
+      "eventUpdateMs": 129.7,
+      "eventUpdateNotificationJobs": 100
+    },
+    {
+      "mode": "baseline",
+      "concurrency": 200,
+      "round": 1,
+      "successes": 22,
+      "dropped": 178,
+      "errors": {
+        "BOOKING_CONTENTION": 178
+      },
+      "p95Ms": 526.5,
+      "seconds": 0.59,
+      "successfulRps": 37.3,
+      "sold": 22,
+      "capacity": 210,
+      "eventId": "082f2b1d-8f96-4d94-abaa-2efeb15be2c5",
+      "eventUpdateHttpStatus": 200,
+      "eventUpdateMs": 41.7,
+      "eventUpdateNotificationJobs": 22
+    },
+    {
+      "mode": "optimized",
+      "concurrency": 200,
+      "round": 1,
+      "successes": 200,
+      "dropped": 0,
+      "errors": {},
+      "p95Ms": 1290.7,
+      "seconds": 1.519,
+      "successfulRps": 131.7,
+      "sold": 200,
+      "capacity": 210,
+      "eventId": "5b680352-be37-4939-8867-89e1e1cf6b51",
+      "eventUpdateHttpStatus": 200,
+      "eventUpdateMs": 246.6,
+      "eventUpdateNotificationJobs": 200
+    },
+    {
+      "mode": "baseline",
+      "concurrency": 300,
+      "round": 1,
+      "successes": 30,
+      "dropped": 270,
+      "errors": {
+        "BOOKING_CONTENTION": 270
+      },
+      "p95Ms": 837.5,
+      "seconds": 0.941,
+      "successfulRps": 31.9,
+      "sold": 30,
+      "capacity": 310,
+      "eventId": "d4e60cb0-a66c-4ca2-ae3f-9bb873ba2448",
+      "eventUpdateHttpStatus": 200,
+      "eventUpdateMs": 67.1,
+      "eventUpdateNotificationJobs": 30
+    },
+    {
+      "mode": "optimized",
+      "concurrency": 300,
+      "round": 1,
+      "successes": 300,
+      "dropped": 0,
+      "errors": {},
+      "p95Ms": 1548.2,
+      "seconds": 1.824,
+      "successfulRps": 164.4,
+      "sold": 300,
+      "capacity": 310,
+      "eventId": "86ba27e1-2206-4adb-ac70-92c5e664ca79",
+      "eventUpdateHttpStatus": 200,
+      "eventUpdateMs": 163.9,
+      "eventUpdateNotificationJobs": 300
+    },
+    {
+      "mode": "baseline",
+      "concurrency": 400,
+      "round": 1,
+      "successes": 27,
+      "dropped": 373,
+      "errors": {
+        "BOOKING_CONTENTION": 373
+      },
+      "p95Ms": 967.3,
+      "seconds": 1.076,
+      "successfulRps": 25.1,
+      "sold": 27,
+      "capacity": 410,
+      "eventId": "db47747c-aeff-4ff6-b7ca-b876b4b96c8e",
+      "eventUpdateHttpStatus": 200,
+      "eventUpdateMs": 63.1,
+      "eventUpdateNotificationJobs": 27
+    },
+    {
+      "mode": "optimized",
+      "concurrency": 400,
+      "round": 1,
+      "successes": 400,
+      "dropped": 0,
+      "errors": {},
+      "p95Ms": 2144.3,
+      "seconds": 2.472,
+      "successfulRps": 161.8,
+      "sold": 400,
+      "capacity": 410,
+      "eventId": "3cba2167-1c24-497b-8f2c-16ffb7ef8b0c",
+      "eventUpdateHttpStatus": 200,
+      "eventUpdateMs": 906.5,
+      "eventUpdateNotificationJobs": 400
+    }
+  ],
+  "summary": [
+    {
+      "mode": "baseline",
+      "firstObservedDropAt": 100,
+      "maxTestedZeroDrop": null,
+      "maxTestedZeroDropP95Under1s": null
+    },
+    {
+      "mode": "optimized",
+      "firstObservedDropAt": null,
+      "maxTestedZeroDrop": 400,
+      "maxTestedZeroDropP95Under1s": 100
+    }
+  ]
+}

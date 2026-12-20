@@ -1,0 +1,8 @@
+  EventBooking.Api -> /workspace/scratch/463dc8c41d0e/dotnet-event-booking/EventBooking.Api/bin/Release/net10.0/EventBooking.Api.dll
+  EventBooking.Tests -> /workspace/scratch/463dc8c41d0e/dotnet-event-booking/EventBooking.Tests/bin/Release/net10.0/EventBooking.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.62

@@ -1,0 +1,106 @@
+
+GET /api/health | HTTP 200
+{
+  "status": "ok",
+  "database": "SQL Server",
+  "emailConfigured": false
+}
+
+Registered separate organizer and customer; JWTs deliberately omitted.
+
+POST /api/events | HTTP 201
+{
+  "id": "aa352fa9-5e2c-40b4-8212-cff545ebb8e6",
+  "organizerId": "3245618d-86f2-49f0-9b3b-15f10eedc4fd",
+  "title": "Live Event Demo",
+  "description": "Event Booking API test",
+  "venue": "Mumbai",
+  "startsAt": "2027-01-19T06:05:54.055569+00:00",
+  "capacity": 10,
+  "sold": 0,
+  "remaining": 10,
+  "status": "Open",
+  "version": 1,
+  "benchmark": false
+}
+
+Customer attempts organizer action | HTTP 403
+{}
+
+POST /api/bookings | HTTP 201
+{
+  "booking": {
+    "id": "99dcb81a-5806-497e-8b57-d7821c448522",
+    "eventId": "aa352fa9-5e2c-40b4-8212-cff545ebb8e6",
+    "customerId": "64dee381-7f06-4b47-b395-59c7555dc2ac",
+    "quantity": 2,
+    "createdAt": "2026-12-20T06:05:54.0776557+00:00"
+  },
+  "replayed": false
+}
+
+Retry same booking | HTTP 200
+{
+  "booking": {
+    "id": "99dcb81a-5806-497e-8b57-d7821c448522",
+    "eventId": "aa352fa9-5e2c-40b4-8212-cff545ebb8e6",
+    "customerId": "64dee381-7f06-4b47-b395-59c7555dc2ac",
+    "quantity": 2,
+    "createdAt": "2026-12-20T06:05:54.0776557+00:00"
+  },
+  "replayed": true
+}
+
+PATCH /api/events/:id | HTTP 200
+{
+  "event": {
+    "id": "aa352fa9-5e2c-40b4-8212-cff545ebb8e6",
+    "organizerId": "3245618d-86f2-49f0-9b3b-15f10eedc4fd",
+    "title": "Live Event Demo",
+    "description": "Event Booking API test",
+    "venue": "Updated Mumbai venue",
+    "startsAt": "2027-01-19T06:05:54.055569+00:00",
+    "capacity": 10,
+    "sold": 2,
+    "remaining": 8,
+    "status": "Open",
+    "version": 2,
+    "benchmark": false
+  },
+  "changed": true
+}
+
+GET /api/jobs | HTTP 200
+{
+  "configured": false,
+  "jobs": [
+    {
+      "id": "0fd28498-fbff-4a01-9a93-11fd36c55044",
+      "eventId": "aa352fa9-5e2c-40b4-8212-cff545ebb8e6",
+      "bookingId": null,
+      "type": "EventUpdate",
+      "state": "Pending",
+      "attempts": 0,
+      "createdAt": "2026-12-20T06:05:54.1151984+00:00",
+      "sentAt": null,
+      "providerMessageId": null,
+      "lastError": null
+    },
+    {
+      "id": "e5bc6a17-bf6a-43f1-898c-c85ffcfbdf06",
+      "eventId": "aa352fa9-5e2c-40b4-8212-cff545ebb8e6",
+      "bookingId": "99dcb81a-5806-497e-8b57-d7821c448522",
+      "type": "BookingConfirmation",
+      "state": "Pending",
+      "attempts": 0,
+      "createdAt": "2026-12-20T06:05:54.0852669+00:00",
+      "sentAt": null,
+      "providerMessageId": null,
+      "lastError": null
+    }
+  ],
+  "limit": 50,
+  "offset": 0
+}
+
+Email credentials not configured: queued jobs will remain Pending; this is not proof of delivery.

@@ -1,0 +1,32 @@
+Target http://127.0.0.1:5080; preparing 200 distinct customers outside timed section.
+{"mode": "baseline", "concurrency": 1, "round": 1, "successes": 1, "dropped": 0, "errors": {}, "p95Ms": 33.8, "seconds": 0.034, "successfulRps": 29.5, "sold": 1, "capacity": 11, "eventId": "c2b68a11-7e67-4a04-bb0b-204be15090b0", "eventUpdateHttpStatus": 200, "eventUpdateMs": 12.1, "eventUpdateNotificationJobs": 1}
+{"mode": "optimized", "concurrency": 1, "round": 1, "successes": 1, "dropped": 0, "errors": {}, "p95Ms": 17.1, "seconds": 0.017, "successfulRps": 58.1, "sold": 1, "capacity": 11, "eventId": "0d859467-5812-4ea0-8753-c078a4bb5b07", "eventUpdateHttpStatus": 200, "eventUpdateMs": 20.2, "eventUpdateNotificationJobs": 1}
+{"mode": "baseline", "concurrency": 2, "round": 1, "successes": 1, "dropped": 1, "errors": {"BOOKING_CONTENTION": 1}, "p95Ms": 46.6, "seconds": 0.047, "successfulRps": 21.2, "sold": 1, "capacity": 12, "eventId": "59e069dc-7b1a-4298-a851-0014d7526dce", "eventUpdateHttpStatus": 200, "eventUpdateMs": 13.5, "eventUpdateNotificationJobs": 1}
+{"mode": "optimized", "concurrency": 2, "round": 1, "successes": 2, "dropped": 0, "errors": {}, "p95Ms": 15.2, "seconds": 0.016, "successfulRps": 126.4, "sold": 2, "capacity": 12, "eventId": "93d30d75-1093-477e-ab78-423897a093e6", "eventUpdateHttpStatus": 200, "eventUpdateMs": 12.4, "eventUpdateNotificationJobs": 2}
+{"mode": "baseline", "concurrency": 5, "round": 1, "successes": 1, "dropped": 4, "errors": {"BOOKING_CONTENTION": 4}, "p95Ms": 27.5, "seconds": 0.028, "successfulRps": 35.6, "sold": 1, "capacity": 15, "eventId": "760f454c-3adf-4b32-b494-21b0ca7517a6", "eventUpdateHttpStatus": 200, "eventUpdateMs": 11.0, "eventUpdateNotificationJobs": 1}
+{"mode": "optimized", "concurrency": 5, "round": 1, "successes": 5, "dropped": 0, "errors": {}, "p95Ms": 33.2, "seconds": 0.033, "successfulRps": 149.9, "sold": 5, "capacity": 15, "eventId": "5b59dc8f-cd73-4ceb-a535-ac6a42387b71", "eventUpdateHttpStatus": 200, "eventUpdateMs": 35.2, "eventUpdateNotificationJobs": 5}
+{"mode": "baseline", "concurrency": 10, "round": 1, "successes": 2, "dropped": 8, "errors": {"BOOKING_CONTENTION": 8}, "p95Ms": 40.6, "seconds": 0.049, "successfulRps": 41.2, "sold": 2, "capacity": 20, "eventId": "09f9b082-5e69-4394-830f-3d19d3884166", "eventUpdateHttpStatus": 200, "eventUpdateMs": 10.4, "eventUpdateNotificationJobs": 2}
+{"mode": "optimized", "concurrency": 10, "round": 1, "successes": 10, "dropped": 0, "errors": {}, "p95Ms": 56.7, "seconds": 0.061, "successfulRps": 164.9, "sold": 10, "capacity": 20, "eventId": "bd3b37b7-d387-4013-bb52-717259975073", "eventUpdateHttpStatus": 200, "eventUpdateMs": 29.2, "eventUpdateNotificationJobs": 10}
+{"mode": "baseline", "concurrency": 25, "round": 1, "successes": 3, "dropped": 22, "errors": {"BOOKING_CONTENTION": 22}, "p95Ms": 86.1, "seconds": 0.099, "successfulRps": 30.4, "sold": 3, "capacity": 35, "eventId": "5b8d83f7-ec3a-45a9-865f-14bec3f5946f", "eventUpdateHttpStatus": 200, "eventUpdateMs": 19.0, "eventUpdateNotificationJobs": 3}
+{"mode": "optimized", "concurrency": 25, "round": 1, "successes": 25, "dropped": 0, "errors": {}, "p95Ms": 198.6, "seconds": 0.213, "successfulRps": 117.6, "sold": 25, "capacity": 35, "eventId": "031e07c6-3871-42f5-bf9f-aceb73fac614", "eventUpdateHttpStatus": 200, "eventUpdateMs": 52.6, "eventUpdateNotificationJobs": 25}
+{"mode": "baseline", "concurrency": 50, "round": 1, "successes": 5, "dropped": 45, "errors": {"BOOKING_CONTENTION": 45}, "p95Ms": 171.0, "seconds": 0.187, "successfulRps": 26.8, "sold": 5, "capacity": 60, "eventId": "8ed426e0-766c-4140-8b2f-6d3d7eb27375", "eventUpdateHttpStatus": 200, "eventUpdateMs": 12.7, "eventUpdateNotificationJobs": 5}
+{"mode": "optimized", "concurrency": 50, "round": 1, "successes": 50, "dropped": 0, "errors": {}, "p95Ms": 356.2, "seconds": 0.39, "successfulRps": 128.2, "sold": 50, "capacity": 60, "eventId": "941fa253-ccfa-4a02-9713-be0b0919d8b6", "eventUpdateHttpStatus": 200, "eventUpdateMs": 104.6, "eventUpdateNotificationJobs": 50}
+{"mode": "baseline", "concurrency": 100, "round": 1, "successes": 8, "dropped": 92, "errors": {"BOOKING_CONTENTION": 92}, "p95Ms": 454.7, "seconds": 0.496, "successfulRps": 16.1, "sold": 8, "capacity": 110, "eventId": "b5d3300e-d0e2-4ea0-ace9-de9dbba0f39a", "eventUpdateHttpStatus": 200, "eventUpdateMs": 19.8, "eventUpdateNotificationJobs": 8}
+{"mode": "optimized", "concurrency": 100, "round": 1, "successes": 100, "dropped": 0, "errors": {}, "p95Ms": 585.3, "seconds": 0.695, "successfulRps": 143.8, "sold": 100, "capacity": 110, "eventId": "8b7aeb9d-d328-417b-b541-745e8b8f5e70", "eventUpdateHttpStatus": 200, "eventUpdateMs": 86.8, "eventUpdateNotificationJobs": 100}
+{"mode": "baseline", "concurrency": 200, "round": 1, "successes": 15, "dropped": 185, "errors": {"BOOKING_CONTENTION": 185}, "p95Ms": 647.9, "seconds": 0.72, "successfulRps": 20.8, "sold": 15, "capacity": 210, "eventId": "560d6f5e-c5bd-46fe-ba63-582b3bdbb741", "eventUpdateHttpStatus": 200, "eventUpdateMs": 39.7, "eventUpdateNotificationJobs": 15}
+{"mode": "optimized", "concurrency": 200, "round": 1, "successes": 200, "dropped": 0, "errors": {}, "p95Ms": 1236.6, "seconds": 1.412, "successfulRps": 141.6, "sold": 200, "capacity": 210, "eventId": "b3ed5541-0ae6-4631-a0bf-ae94545714d6", "eventUpdateHttpStatus": 200, "eventUpdateMs": 221.5, "eventUpdateNotificationJobs": 200}
+[
+  {
+    "mode": "baseline",
+    "firstObservedDropAt": 2,
+    "maxTestedZeroDrop": 1,
+    "maxTestedZeroDropP95Under1s": 1
+  },
+  {
+    "mode": "optimized",
+    "firstObservedDropAt": null,
+    "maxTestedZeroDrop": 200,
+    "maxTestedZeroDropP95Under1s": 100
+  }
+]
+Saved results/benchmark.json

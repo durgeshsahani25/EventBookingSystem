@@ -1,0 +1,4 @@
+PASS: SQL Server health, JWT authentication, invitation/role/ownership, idempotency, event versioning, distinct notification jobs, cancellation
+PASS: 30 simultaneous requests for five tickets -> 5 bookings, 25 unavailable, sold=5
+PASS: 10 simultaneous identical-key requests -> 1 booking, 9 replays, sold=2
+Email delivery not tested by these HTTP assertions: job persistence/suppression only.
